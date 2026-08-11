@@ -1288,6 +1288,17 @@
 </div>
 
 <script>
+/* ---------------- SUPABASE (공유 클라이언트) ---------------- */
+(function(){
+  var SUPABASE_URL = 'https://hbowuozqiweucydtvzfr.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_8ywLRBfo_vUPoVGmICT_Cg_0Ex9s4yD';
+  try{
+    if(window.supabase && window.supabase.createClient){
+      window.__sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+  }catch(e){}
+})();
+
 /* ---------------- D-DAY ---------------- */
 (function(){
   var target = new Date('2026-11-13T08:55:00+09:00');
@@ -1309,6 +1320,8 @@
     {name:'석승우', color:'var(--good)'}
   ];
   var AVATAR_PREFIX = 'qingdao_avatar_';
+  var sbClient = window.__sbClient || null;
+  var paintFns = {}; // name -> paint function, 원격 동기화 시 재사용
 
   var row = document.getElementById('attendeeRow');
   people.forEach(function(p){
@@ -1321,7 +1334,7 @@
   function loadAvatar(name){
     try{ return localStorage.getItem(AVATAR_PREFIX + name); }catch(e){ return null; }
   }
-  function saveAvatar(name, dataUrl){
+  function saveAvatarLocal(name, dataUrl){
     try{ localStorage.setItem(AVATAR_PREFIX + name, dataUrl); }catch(e){}
   }
 
@@ -1342,6 +1355,31 @@
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  function uploadAvatar(name, dataUrl){
+    if(!sbClient) return;
+    sbClient.from('qingdao_attendees')
+      .update({ photo: dataUrl, updated_at: new Date().toISOString() })
+      .eq('name', name)
+      .then(function(){})
+      .catch(function(){});
+  }
+
+  function syncAvatarsFromRemote(){
+    if(!sbClient) return;
+    sbClient.from('qingdao_attendees')
+      .select('name,photo')
+      .then(function(res){
+        if(!res || res.error || !res.data) return;
+        res.data.forEach(function(row){
+          if(row.photo && paintFns[row.name]){
+            saveAvatarLocal(row.name, row.photo);
+            paintFns[row.name](row.photo);
+          }
+        });
+      })
+      .catch(function(){});
   }
 
   var grid = document.getElementById('attendeeGrid');
@@ -1369,6 +1407,7 @@
         }
       }
       paintAvatar(existing);
+      paintFns[p.name] = paintAvatar;
 
       var camBadge = document.createElement('span');
       camBadge.className = 'attendee-cam';
@@ -1383,8 +1422,9 @@
         var file = fileInput.files && fileInput.files[0];
         if(!file) return;
         resizeImage(file, function(dataUrl){
-          saveAvatar(p.name, dataUrl);
+          saveAvatarLocal(p.name, dataUrl);
           paintAvatar(dataUrl);
+          uploadAvatar(p.name, dataUrl);
         });
       });
 
@@ -1399,6 +1439,12 @@
       card.appendChild(name);
       grid.appendChild(card);
     });
+
+    syncAvatarsFromRemote();
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden) syncAvatarsFromRemote();
+    });
+    setInterval(syncAvatarsFromRemote, 20000);
   }
 })();
 
@@ -1525,14 +1571,7 @@ function initMap(){
   var syncStatusEl = document.getElementById('syncStatus');
   var syncRefreshBtnEl = document.getElementById('syncRefreshBtn');
 
-  var SUPABASE_URL = 'https://hbowuozqiweucydtvzfr.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_8ywLRBfo_vUPoVGmICT_Cg_0Ex9s4yD';
-  var sbClient = null;
-  try{
-    if(window.supabase && window.supabase.createClient){
-      sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    }
-  }catch(e){}
+  var sbClient = window.__sbClient || null;
 
   function nowTimeStr(){
     var d = new Date();

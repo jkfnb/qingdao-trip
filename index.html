@@ -1990,20 +1990,37 @@ function initMap(){
 /* ---------------- FX (환율) ---------------- */
 (function(){
   var rateEl = document.getElementById('fxRate');
-  fetch('https://api.frankfurter.app/latest?from=CNY&to=KRW')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(data){
-      if(data && data.rates && data.rates.KRW){
-        var rate = data.rates.KRW;
-        window.__krwPerCny = rate;
-        rateEl.textContent = '1¥ = ₩' + rate.toFixed(1);
-        if(window.__renderExpenseSummary) window.__renderExpenseSummary();
-      } else {
+
+  function applyRate(rate){
+    window.__krwPerCny = rate;
+    rateEl.textContent = '1¥ = ₩' + rate.toFixed(1);
+    if(window.__renderExpenseSummary) window.__renderExpenseSummary();
+  }
+
+  function tryFrankfurter(){
+    fetch('https://api.frankfurter.app/latest?from=CNY&to=KRW')
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+      .then(function(data){
+        if(data && data.rates && data.rates.KRW){ applyRate(data.rates.KRW); }
+        else { rateEl.textContent = '환율 정보를 불러오지 못했어요'; }
+      })
+      .catch(function(){
         rateEl.textContent = '환율 정보를 불러오지 못했어요';
+      });
+  }
+
+  // 1차: open.er-api.com (무료, 키 불필요, CORS 지원 안정적)
+  fetch('https://open.er-api.com/v6/latest/CNY')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(data){
+      if(data && data.result === 'success' && data.rates && data.rates.KRW){
+        applyRate(data.rates.KRW);
+      } else {
+        tryFrankfurter();
       }
     })
     .catch(function(){
-      rateEl.textContent = '환율 정보를 불러오지 못했어요';
+      tryFrankfurter();
     });
 })();
 

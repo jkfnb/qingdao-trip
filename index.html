@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>칭다오 여행 · 2026.11.13-15</title>
+<title>칭다오 여행 · 2026.11.06-08</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
@@ -1052,7 +1052,7 @@
   <header class="hero">
     <h1 class="hero-title-sr">칭다오 여행</h1>
     <div class="hero-eyebrow">QINGDAO · 靑島</div>
-    <p class="hero-sub">2026.11.13(금) — 11.15(일) · <b>2박 3일</b></p>
+    <p class="hero-sub">2026.11.06(금) — 11.08(일) · <b>2박 3일</b></p>
     <div class="dday-row">
       <span class="dday-badge" id="ddayBadge">D-94</span>
       <span class="dday-note" id="ddayNote">출발까지</span>
@@ -1114,26 +1114,26 @@
     <!-- ================= 항공 ================= -->
     <section class="panel" id="panel-flight">
 
-      <div class="section-label">가는 편 · 11.13(금)</div>
+      <div class="section-label">가는 편 · 11.06(금)</div>
       <div class="pass">
         <div class="pass-top">
           <span class="route">ICN <span class="arrow">✈</span> TAO</span>
-          <span class="date">2026.11.13(금)</span>
+          <span class="date">2026.11.06(금)</span>
         </div>
         <div class="pass-body">
           <div class="pass-flight-row">
             <div class="pass-endpoint">
-              <div class="pass-time">08:55</div>
+              <div class="pass-time">12:55</div>
               <div class="pass-code">ICN</div>
               <div class="pass-city">서울/인천 · T2</div>
             </div>
             <div class="pass-mid">
               <div class="plane">✈</div>
               <div class="line"></div>
-              <div class="dur">1시간 50분</div>
+              <div class="dur">1시간 45분</div>
             </div>
             <div class="pass-endpoint right">
-              <div class="pass-time">09:45</div>
+              <div class="pass-time">13:40</div>
               <div class="pass-code">TAO</div>
               <div class="pass-city">칭다오</div>
             </div>
@@ -1141,17 +1141,17 @@
           <div class="pass-cabin">프레스티지석(보너스)</div>
           <div class="pass-perf"><div class="dash"></div></div>
           <div class="pass-foot">
-            <div class="pass-meta"><b>KE841</b> · B737-900ER</div>
+            <div class="pass-meta"><b>KE843</b> · B737-900ER</div>
             <div class="seat-badge">8B · KIM JONGKEUN</div>
           </div>
         </div>
       </div>
 
-      <div class="section-label">오는 편 · 11.15(일)</div>
+      <div class="section-label">오는 편 · 11.08(일)</div>
       <div class="pass">
         <div class="pass-top">
           <span class="route">TAO <span class="arrow">✈</span> ICN</span>
-          <span class="date">2026.11.15(일)</span>
+          <span class="date">2026.11.08(일)</span>
         </div>
         <div class="pass-body">
           <div class="pass-flight-row">
@@ -1191,8 +1191,8 @@
           <div class="hotel-name">Crystal Orange Qingdao<br>(옌안3로 · 타이동 보행거리)</div>
           <div class="hotel-addr">No. 36 Yan'an 3rd Road, Shibei District, Qingdao · 타이동 보행거리 도보 3분</div>
           <div class="hotel-grid">
-            <div class="hotel-stat"><div class="k">체크인</div><div class="v">11.13(금) 14:00~</div></div>
-            <div class="hotel-stat"><div class="k">체크아웃</div><div class="v">11.15(일) 12:00까지</div></div>
+            <div class="hotel-stat"><div class="k">체크인</div><div class="v">11.06(금) 14:00~</div></div>
+            <div class="hotel-stat"><div class="k">체크아웃</div><div class="v">11.08(일) 12:00까지</div></div>
             <div class="hotel-stat"><div class="k">객실</div><div class="v">이그제큐티브 2룸</div></div>
             <div class="hotel-stat"><div class="k">숙박</div><div class="v">2박 · 더블베드 2개</div></div>
           </div>
@@ -1301,7 +1301,7 @@
 
 /* ---------------- D-DAY ---------------- */
 (function(){
-  var target = new Date('2026-11-13T08:55:00+09:00');
+  var target = new Date('2026-11-06T12:55:00+09:00');
   var now = new Date();
   var diffDays = Math.ceil((target - now) / 86400000);
   var badge = document.getElementById('ddayBadge');
@@ -1490,9 +1490,9 @@ function initMap(){
   var EMOJI_SET = ['✈️','🏨','🍜','🍺','☕','🚕','🚌','🚇','🎫','🛍️','📷','💊','📱','💳','🎁','🏖️','⛽','🍱','🍢','🗺️','🎤','🚤','💵','📝'];
 
   var DAYS = [
-    {key:'1113', label:'11/13(금)'},
-    {key:'1114', label:'11/14(토)'},
-    {key:'1115', label:'11/15(일)'}
+    {key:'1106', label:'11/06(금)'},
+    {key:'1107', label:'11/07(토)'},
+    {key:'1108', label:'11/08(일)'}
   ];
 
   var NAMES = ['김종근','김태훈','이강훈','석승우'];
@@ -1504,9 +1504,9 @@ function initMap(){
       {id:'c3', icon:'📝', name:'기타 공통 경비', amount:0}
     ],
     days:{
-      '1113':[{id:'d1113a', icon:'🍜', name:'식비', amount:0}],
-      '1114':[{id:'d1114a', icon:'🍜', name:'식비', amount:0}],
-      '1115':[{id:'d1115a', icon:'🍜', name:'식비', amount:0}]
+      '1106':[{id:'d1106a', icon:'🍜', name:'식비', amount:0}],
+      '1107':[{id:'d1107a', icon:'🍜', name:'식비', amount:0}],
+      '1108':[{id:'d1108a', icon:'🍜', name:'식비', amount:0}]
     },
     dues:{'김종근':0,'김태훈':0,'이강훈':0,'석승우':0}
   };
@@ -2067,7 +2067,7 @@ function initMap(){
 (function(){
   var QD_LAT = 36.0671, QD_LON = 120.3826; // 칭다오 시내
   var SEOUL_LAT = 37.5665, SEOUL_LON = 126.9780;
-  var TRIP_DATES = ['11-13','11-14','11-15'];
+  var TRIP_DATES = ['11-06','11-07','11-08'];
   var YEARS = [2021,2022,2023,2024,2025];
   var gridEl = document.getElementById('weatherGrid');
   var headEmoji = document.getElementById('weatherHeadEmoji');
@@ -2101,8 +2101,8 @@ function initMap(){
   }
 
   var qdFetches = YEARS.map(function(y){
-    var start = y + '-11-13';
-    var end = y + '-11-15';
+    var start = y + '-11-06';
+    var end = y + '-11-08';
     var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + QD_LAT + '&longitude=' + QD_LON +
       '&start_date=' + start + '&end_date=' + end +
       '&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum&timezone=Asia%2FShanghai';
@@ -2124,7 +2124,7 @@ function initMap(){
       return;
     }
 
-    var byDay = [[],[],[]]; // index 0=11/13, 1=11/14, 2=11/15
+    var byDay = [[],[],[]]; // index 0=11/06, 1=11/07, 2=11/08
     valid.forEach(function(r){
       r.daily.time.forEach(function(t, i){
         var md = t.slice(5); // MM-DD
@@ -2141,9 +2141,9 @@ function initMap(){
     });
 
     var labels = [
-      {main:'1일차', sub:'11/13(금)'},
-      {main:'2일차', sub:'11/14(토)'},
-      {main:'3일차', sub:'11/15(일)'}
+      {main:'1일차', sub:'11/06(금)'},
+      {main:'2일차', sub:'11/07(토)'},
+      {main:'3일차', sub:'11/08(일)'}
     ];
     gridEl.innerHTML = '';
     var overallCodes = [];
@@ -2221,19 +2221,19 @@ function initMap(){
 (function(){
   var DAYS = [
     {
-      key:'d1', label:'1일차 · 11/13(금)',
+      key:'d1', label:'1일차 · 11/06(금)',
       items:[
-        {time:'08:55', title:'인천 출발 ✈️', desc:'KE841 · ICN → TAO · 인천공항 T2'},
-        {time:'09:45', title:'칭다오 도착', desc:'칭다오 자오둥 국제공항(TAO) 도착'},
+        {time:'12:55', title:'인천 출발 ✈️', desc:'KE843 · ICN → TAO · 인천공항 T2'},
+        {time:'13:40', title:'칭다오 도착', desc:'칭다오 자오둥 국제공항(TAO) 도착'},
         {time:'14:00', title:'호텔 체크인 가능 🏨', desc:'Crystal Orange Qingdao (옌안3로 · 타이동 보행거리)'}
       ]
     },
     {
-      key:'d2', label:'2일차 · 11/14(토)',
+      key:'d2', label:'2일차 · 11/07(토)',
       items:[]
     },
     {
-      key:'d3', label:'3일차 · 11/15(일)',
+      key:'d3', label:'3일차 · 11/08(일)',
       items:[
         {time:'12:00', title:'호텔 체크아웃 🏨', desc:'12:00 이전 체크아웃'},
         {time:'14:55', title:'칭다오 출발 ✈️', desc:'KE844 · TAO → ICN'},
